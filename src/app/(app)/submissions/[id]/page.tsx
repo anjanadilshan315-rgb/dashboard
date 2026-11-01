@@ -53,6 +53,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { WEBSITE_URL, api, ApiError, errorMessage, type PageMeta } from '@/lib/api';
+import { guestWhatsAppLink } from '@/lib/whatsapp';
 import { can, useSession } from '@/lib/session';
 import type { Guest, InvitationDetail, InvitationStatus, Photo, PhotoCategory, Photos, Template, Wish } from '@/lib/types';
 
@@ -558,6 +559,7 @@ function SubmissionDetail() {
                     <th className="px-6 py-3">E-mail status</th>
                     <th className="px-6 py-3">RSVP</th>
                     <th className="px-6 py-3 text-right">Heads</th>
+                    <th className="px-6 py-3 text-right">WhatsApp</th>
                   </tr>
                 </thead>
                 <tbody className="text-sm text-gray-600 divide-y divide-gray-50">
@@ -574,12 +576,26 @@ function SubmissionDetail() {
                       </td>
                       <td className="px-6 py-3 text-xs capitalize">{g.rsvpStatus}</td>
                       <td className="px-6 py-3 text-right">{g.rsvpStatus === 'attending' ? g.headCount : '—'}</td>
+                      <td className="px-6 py-3 text-right">
+                        {guestWhatsAppLink(g, inv) ? (
+                          <a
+                            href={guestWhatsAppLink(g, inv)!}
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label={`Open WhatsApp invitation for ${g.name}`}
+                            title="Open in your WhatsApp, then press Send"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#25D366] hover:opacity-90"
+                          ><MessageCircle size={14} /> WhatsApp</a>
+                        ) : (
+                          <button disabled className="text-xs text-gray-400 cursor-not-allowed" title={g.inviteUrl ? 'Add a valid WhatsApp number with country code' : 'A personal invitation link is required'}>WhatsApp unavailable</button>
+                        )}
+                      </td>
                     </tr>
                   ))}
-                  {guests.length === 0 && <EmptyRow colSpan={4}>{inv.status === 'paid' ? 'The customer has not added guests yet.' : 'Guests can be added after payment.'}</EmptyRow>}
+                  {guests.length === 0 && <EmptyRow colSpan={5}>{inv.status === 'paid' ? 'The customer has not added guests yet.' : 'Guests can be added after payment.'}</EmptyRow>}
                 </tbody>
               </table>
             </div>
+            <p className="px-5 py-3 text-xs text-gray-500">WhatsApp opens using your signed-in account. Review the guest name and personal link, then press Send.</p>
             {guestMeta && <Pagination page={guestMeta.page} totalPages={guestMeta.totalPages} total={guestMeta.total} onChange={setGuestPage} />}
             {inv.emailBatches.length > 0 && (
               <div className="p-5 border-t border-gray-50">
