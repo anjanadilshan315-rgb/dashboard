@@ -122,6 +122,9 @@ export default function OverviewPage() {
             />
           </div>
 
+          <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {stats.studios?.map(studio=><StatCard key={studio.plan} icon={<ClipboardList size={24}/>} label={`${studio.plan} Studio`} value={studio.total} hint={<Link href="/studios" className="text-xs text-[#9b6e20] underline">{studio.published} published · {studio.blocked} blocked</Link>}/>) }
+          </div>
           <Card className="overflow-hidden">
             <CardHeader
               icon={<Clock size={18} />}

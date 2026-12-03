@@ -198,6 +198,7 @@ export interface ContactMessage {
 }
 
 export interface DashboardStats {
+  studios: {plan:string;total:number;published:number;blocked:number}[];
   customers: { total: number; newThisMonth: number };
   invitations: Record<InvitationStatus, number> & { total: number };
   revenue: { total: number; thisMonth: number };

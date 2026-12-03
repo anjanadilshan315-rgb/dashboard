@@ -14,7 +14,17 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
+
+Start the Express backend on port 5000 and XAMPP MySQL first. The website,
+the four invitation studios and this dashboard share the `wedora` database.
+`/studios` lists Free, Basic, Standard and Premium invitations with customer
+links, guest replies, draft editing, publication and blocking controls.
+Premium details also include support requests and their resolution status.
+Existing staff invitation permissions control access to these screens.
+
+To build while the dev server is running, set `NEXT_DIST_DIR=.next-check`
+before `npm run build` so the build and dev server use different artifacts.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

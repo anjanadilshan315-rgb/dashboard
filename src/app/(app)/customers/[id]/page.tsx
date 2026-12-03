@@ -25,8 +25,9 @@ import {
 import { api, ApiError, errorMessage } from '@/lib/api';
 import { can, useSession } from '@/lib/session';
 import type { Customer, InvitationSummary } from '@/lib/types';
+import type { StudioInvitation } from '@/lib/studios';
 
-type CustomerDetail = Customer & { invitations: InvitationSummary[] };
+type CustomerDetail = Customer & { invitations: InvitationSummary[]; studioInvitations:StudioInvitation[] };
 
 function CustomerDetailContent() {
   const params = useParams<{ id: string }>();
@@ -86,7 +87,7 @@ function CustomerDetailContent() {
         method: 'PATCH',
         body: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim(), phone: form.phone.trim() },
       });
-      apply({ ...data, invitations: customer.invitations });
+      apply({ ...data, invitations: customer.invitations, studioInvitations:customer.studioInvitations });
       toast('Customer updated.');
     } catch (err) {
       if (err instanceof ApiError && err.code === 'VALIDATION_ERROR') setErrors(err.fieldErrors());
@@ -101,7 +102,7 @@ function CustomerDetailContent() {
     if (!confirm(`${customer.isActive ? 'Deactivate' : 'Activate'} this account?`)) return;
     try {
       const { data } = await api<Customer>(`/admin/customers/${id}`, { method: 'PATCH', body: { isActive: !customer.isActive } });
-      apply({ ...data, invitations: customer.invitations });
+      apply({ ...data, invitations: customer.invitations, studioInvitations:customer.studioInvitations });
       toast(data.isActive ? 'Account activated.' : 'Account deactivated and signed out.');
     } catch (err) {
       toast(errorMessage(err), 'error');
@@ -210,6 +211,7 @@ function CustomerDetailContent() {
         </div>
 
         <div className="xl:col-span-8">
+          <Card className="mb-6 p-5"><h2 className="font-playfair text-xl font-bold">Invitation Studios ({customer.studioInvitations?.length??0})</h2><div className="mt-4 space-y-3">{customer.studioInvitations?.map(inv=><Link key={inv.id} href={`/studios/${inv.plan}/${inv.id}`} className="block rounded-xl border p-3 text-sm"><strong className="capitalize">{inv.plan}</strong> · {inv.brideName} &amp; {inv.groomName}<span className="ml-3 text-xs text-gray-500">{inv.blocked?'Blocked':inv.published?'Published':'Draft'} · {inv.guestCount} guests</span></Link>)}{!customer.studioInvitations?.length&&<p className="text-sm text-gray-500">No studio invitations yet.</p>}</div></Card>
           <Card className="overflow-hidden">
             <CardHeader icon={<ClipboardList size={18} />} title={`Invitations (${customer.invitations.length})`} />
             <div className="overflow-x-auto">

@@ -13,6 +13,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard, permission: 'dashboard.view' },
   { href: '/submissions', label: 'Customer Registrations', icon: ClipboardList, permission: 'invitations.view' },
+  { href: '/studios', label: 'Invitation Studios', icon: Palette, permission: 'invitations.view' },
   { href: '/customers', label: 'Customers', icon: Users, permission: 'customers.view' },
   { href: '/users', label: 'User Management', icon: ShieldCheck, adminOnly: true },
   { href: '/templates', label: 'Templates', icon: Palette, permission: 'templates.view' },
