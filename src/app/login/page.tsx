@@ -85,18 +85,18 @@ function AdminLogin() {
           >
             <div className="relative w-full h-full rounded-full overflow-hidden bg-[#FBF8F4] border-[2px] border-[#FFF8E7]">
               <Image
-                src="/assets/logo.svg"
-                alt="Wedora Logo"
+                src="/assets/liora-wedding-logo.svg"
+                alt="Liora Wedding Invitations Logo"
                 fill
                 priority
-                className="object-cover scale-105"
+                className="object-contain"
               />
             </div>
           </motion.div>
 
           <div className="space-y-1">
             <h2 className="font-playfair text-[28px] xl:text-[33px] font-semibold text-[#28211B] tracking-wide">
-              Wedora Admin,
+              Liora Admin,
             </h2>
             <p className="font-playfair italic text-[36px] xl:text-[40px] text-[#B88737] leading-none pt-1">
               Control Panel
@@ -162,7 +162,7 @@ function AdminLogin() {
             }}
           >
             <div className="relative w-full h-full rounded-full overflow-hidden border-[2px] border-[#FFF8E7]">
-              <Image src="/assets/logo.svg" alt="Logo" fill className="object-cover scale-105" />
+              <Image src="/assets/liora-wedding-logo.svg" alt="Liora Wedding Invitations Logo" fill className="object-contain" />
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ function AdminLogin() {
 
       <div className="flex lg:hidden flex-col items-center text-center px-4 pb-2 shrink-0">
         <h2 className="font-playfair text-xl font-semibold text-[#28211B]">
-          Wedora Admin,
+          Liora Admin,
         </h2>
         <p className="font-playfair italic text-2xl text-[#B88737] leading-tight">
           Control Panel
@@ -235,7 +235,7 @@ function AdminLogin() {
                 Staff Login
               </h1>
               <p className="text-xs text-[#7D736A]">
-                Secure access for the Wedora admin and sales team.
+                Secure access for the Liora admin and sales team.
               </p>
             </div>
 
@@ -259,7 +259,7 @@ function AdminLogin() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@wedora.com"
+                  placeholder="you@liora.com"
                   autoComplete="email"
                   className="w-full px-4 py-2.5 rounded-xl border border-[#DFD3C3] bg-[#FCFAF7] text-sm text-[#2C231E] placeholder:text-[#A89E94] focus:outline-none focus:ring-2 focus:ring-[#C59B48]/50 focus:border-[#C59B48] transition-all"
                 />
@@ -338,7 +338,7 @@ function AdminLogin() {
         {/* Footer */}
         <div className="relative z-10 text-center py-2 shrink-0">
           <p className="text-[10px] text-[#A69B90]">
-            © {new Date().getFullYear()} Wedora Admin System. All rights reserved.
+            © {new Date().getFullYear()} Liora Admin System. All rights reserved.
           </p>
         </div>
       </div>

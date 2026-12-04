@@ -6,7 +6,7 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-poppins' });
 
 export const metadata: Metadata = {
-  title: 'Wedora Sales Dashboard',
+  title: 'Liora Sales Dashboard',
   description: 'Manage wedding invitations, guests, and payments.',
 };
 

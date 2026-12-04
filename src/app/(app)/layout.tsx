@@ -84,7 +84,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/logo.svg"
-              alt="Wedora"
+              alt="Liora"
               className="w-40 h-auto mb-2"
               style={{ filter: 'brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(10deg) drop-shadow(0px 2px 4px rgba(0,0,0,0.5))' }}
             />

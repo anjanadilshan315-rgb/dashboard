@@ -198,7 +198,7 @@ function MessagesContent() {
             <div className="flex items-center justify-between border-t border-gray-100 pt-4">
               <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">{formatDate(viewing.createdAt, true)}</span>
               <div className="flex gap-2">
-                <a href={`mailto:${viewing.email}?subject=${encodeURIComponent(`Re: ${viewing.subject ?? 'Your message to Wedora'}`)}`} className={secondaryButton}>
+                <a href={`mailto:${viewing.email}?subject=${encodeURIComponent(`Re: ${viewing.subject ?? 'Your message to Liora'}`)}`} className={secondaryButton}>
                   <Mail size={16} /> Reply
                 </a>
                 {canManage && (
