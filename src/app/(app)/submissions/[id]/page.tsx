@@ -96,7 +96,7 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
 }
 
 function SubmissionDetail() {
-  const params = useParams<{ id: string }>();
+  const params = useParams<{ id: string }>()!;
   const id = Number(params.id);
   const router = useRouter();
   const toast = useToast();

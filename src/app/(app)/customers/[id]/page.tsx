@@ -30,7 +30,7 @@ import type { StudioInvitation } from '@/lib/studios';
 type CustomerDetail = Customer & { invitations: InvitationSummary[]; studioInvitations:StudioInvitation[] };
 
 function CustomerDetailContent() {
-  const params = useParams<{ id: string }>();
+  const params = useParams<{ id: string }>()!;
   const id = Number(params.id);
   const router = useRouter();
   const toast = useToast();

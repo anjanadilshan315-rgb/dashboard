@@ -21,7 +21,7 @@ export default function AdminLoginPage() {
 
 function AdminLogin() {
   const router = useRouter();
-  const next = useSearchParams().get("next");
+  const next = useSearchParams()!.get("next");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

@@ -12,7 +12,7 @@ import type { StaffUser } from '@/lib/types';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname()!;
   const { session, ready } = useSession();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [unread, setUnread] = useState(0);

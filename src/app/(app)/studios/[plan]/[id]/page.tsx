@@ -9,7 +9,7 @@ import { RequirePermission } from '@/components/guard';
 import { Card,Notice,Spinner,inputClass,primaryButton,secondaryButton,dangerButton,labelClass } from '@/components/ui';
 const fields=[['brideName',"Bride's name"],['groomName',"Groom's name"],['weddingDate','Wedding date'],['weddingTime','Wedding time'],['venueName','Venue name'],['venueAddress','Venue address'],['greetingMessage','Greeting message']] as const;
 export default function StudioDetailPage(){
-  const {plan,id}=useParams<{plan:string;id:string}>();const router=useRouter();const {session}=useSession();
+  const {plan,id}=useParams<{plan:string;id:string}>()!;const router=useRouter();const {session}=useSession();
   const [item,setItem]=useState<StudioDetail|null>(null);const [form,setForm]=useState<Record<string,string>>({});const [notes,setNotes]=useState('');
   const [error,setError]=useState('');const [notice,setNotice]=useState('');const [busy,setBusy]=useState(false);
   const path=`/admin/studios/${plan}/${id}`;const editable=can(session?.user??null,'invitations.update');

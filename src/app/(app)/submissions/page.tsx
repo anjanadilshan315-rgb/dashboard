@@ -22,8 +22,8 @@ const PAGE_SIZE = 20;
 
 function SubmissionsContent() {
   const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
+  const pathname = usePathname()!;
+  const params = useSearchParams()!;
   const { session } = useSession();
 
   const status = (params.get('status') as (typeof TABS)[number]['key']) ?? 'all';
